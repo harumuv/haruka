@@ -950,6 +950,9 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 .admin-fullscreen{
   position:fixed;
   inset:0;
+  width:100%;
+  height:100vh;
+  height:100dvh;
   z-index:180;
   background:var(--adm-bg);
   color:var(--foreground);
@@ -971,6 +974,9 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 .adm-sidebar{
   width:228px;
   flex-shrink:0;
+  min-height:0;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
   background:var(--adm-card);
   border-right:1px solid var(--adm-border);
   display:flex;
@@ -1030,11 +1036,11 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 }
 .adm-sidebar-footer .adm-btn{width:100%;justify-content:center}
 
-.adm-main{position:relative;z-index:2}
-.editorial-footer{position:relative;z-index:2}
-main{
+main,.editorial-footer{position:relative;z-index:2;height:auto;overflow:visible}
+.adm-main{
   flex:1;
   min-width:0;
+  min-height:0;
   display:flex;
   flex-direction:column;
   height:100%;
@@ -1061,8 +1067,11 @@ main{
 .adm-body{
   flex:1;
   min-width:0;
+  min-height:0;
   overflow-y:auto;
   overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
   padding:16px 14px calc(36px + env(safe-area-inset-bottom,0px));
 }
 .adm-body-inner{max-width:860px;margin:0 auto;min-width:0}
