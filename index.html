@@ -107,7 +107,7 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 
 /* Pastel Bloom Field Background */
 .bloom-field-bg{
-  position:absolute;inset:0;width:100%;min-height:100%;z-index:-2;background-color:#fdf8f2;
+  position:absolute;inset:0;width:100%;min-height:100%;z-index:0;background-color:#fdf8f2;
   background-image:
     radial-gradient(ellipse 68% 420px at 14% 180px,rgba(254,236,196,.72) 0%,rgba(254,236,196,0) 72%),
     radial-gradient(ellipse 62% 460px at 86% 420px,rgba(224,152,119,.24) 0%,rgba(224,152,119,0) 74%),
@@ -172,6 +172,7 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
   cursor:pointer;
   padding:2px 4px;
   white-space:nowrap;
+  overflow:visible;
   user-select:none;
 }
 .app-bar-right{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
@@ -1029,7 +1030,9 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 }
 .adm-sidebar-footer .adm-btn{width:100%;justify-content:center}
 
-.adm-main{
+.adm-main{position:relative;z-index:2}
+.editorial-footer{position:relative;z-index:2}
+main{
   flex:1;
   min-width:0;
   display:flex;
@@ -1389,7 +1392,7 @@ body.no-music{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
   width:100%;
   min-height:100%;
   pointer-events:none;
-  z-index:-1;
+  z-index:1;
   overflow:hidden;
 }
 .f-sticker{
@@ -2811,7 +2814,8 @@ async function loadSiteDataFromSupabase(showLoader=false){
   }catch(err){
     console.error('Failed to load site data:',err);
     loadState='error';
-    loadErrorMsg='ไม่สามารถเชื่อมต่อระบบได้ชั่วคราว';
+    const detail=err&&err.message?String(err.message).slice(0,110):'';
+    loadErrorMsg=detail?'ไม่สามารถเชื่อมต่อระบบได้ชั่วคราว ('+detail+')':'ไม่สามารถเชื่อมต่อระบบได้ชั่วคราว';
     renderAll();
   }finally{
     markLoaderDataReady();
